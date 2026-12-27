@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #070709;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(179, 142, 34, 0.06), transparent 45%);
+    min-height: 100vh;
+    color: #f4f4f5;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(20, 20, 28, 0.84), rgba(11, 11, 16, 0.92));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 175, 55, 0.16);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f5e1a4 0%, #d4af37 50%, #b38e22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #e2bc52 0%, #d4af37 50%, #b38e22 100%);
+  color: #09090b;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.gold-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+}
+
+.gold-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d12;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+/* Premium Casino Game Table Utilities (Light CSS & GPU Accelerated) */
+.casino-felt-bg {
+  background-color: #07140f;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(16, 94, 62, 0.55) 0%, rgba(9, 44, 30, 0.72) 48%, rgba(4, 14, 10, 0.96) 100%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.012) 0, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 4px);
+}
+
+.casino-obsidian-bg {
+  background-color: #060709;
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(212, 175, 55, 0.14) 0%, rgba(12, 22, 18, 0.78) 45%, rgba(5, 6, 8, 0.98) 100%);
+}
+
+.casino-table-rail {
+  border: 6px solid #2a1d12;
+  box-shadow:
+    inset 0 0 0 2px rgba(212, 175, 55, 0.45),
+    inset 0 18px 60px rgba(0, 0, 0, 0.65),
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(212, 175, 55, 0.12);
+}
+
+.casino-gold-trim {
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+}
+
+/* 3D Casino Chip Rim */
+.chip-3d {
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.55),
+    0 8px 16px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+}
+
+.chip-3d-selected {
+  box-shadow:
+    0 0 0 3px #f5e1a4,
+    0 0 20px rgba(212, 175, 55, 0.7),
+    0 6px 0 rgba(0, 0, 0, 0.55),
+    0 12px 24px rgba(0, 0, 0, 0.65),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+/* Slot Reel Spin */
+@keyframes reelBlurSpin {
+  0% {
+    transform: translateY(-18%);
+    filter: blur(2px);
+  }
+  50% {
+    transform: translateY(18%);
+    filter: blur(3px);
+  }
+  100% {
+    transform: translateY(-18%);
+    filter: blur(2px);
+  }
+}
+
+.animate-reel-spin {
+  animation: reelBlurSpin 0.2s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.win-line-glow {
+  box-shadow:
+    0 0 0 2px #f5e1a4,
+    0 0 26px rgba(212, 175, 55, 0.75),
+    inset 0 0 18px rgba(245, 225, 164, 0.28);
+}
+
+/* 3D Dice Perspective */
+.dice-scene {
+  perspective: 900px;
+}
+
+@keyframes diceTumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg) scale(1.08);
+  }
+  100% {
+    transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+.animate-dice-tumble {
+  animation: diceTumble 0.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reel-spin,
+  .animate-dice-tumble {
+    animation: none !important;
+  }
+}
